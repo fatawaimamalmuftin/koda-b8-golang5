@@ -27,6 +27,7 @@ func hashPass(pass string) string {
 func pause() {
 	fmt.Println()
 	fmt.Println("Tekan ENTER untuk kembali . . .")
+	// ini kalo di enter menjalankan perintah yg di bawahnya
 	fmt.Scanln()
 }
 
@@ -93,6 +94,7 @@ func register() {
 
 	if usr.pass != cPass {
 		fmt.Println("Password tidak sama")
+		pause()
 		register()
 		return
 	}
@@ -104,6 +106,7 @@ func register() {
 	fmt.Println()
 	fmt.Println("Register Berhasil . . .")
 	pause()
+	login()
 }
 
 // sesion login
