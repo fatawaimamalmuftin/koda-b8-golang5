@@ -49,7 +49,7 @@ func menu() {
 		case 2:
 			login()
 		case 3:
-			// forgotPass()
+			forgotPass()
 		case 4:
 			fmt.Println("Terima kasih . . .")
 			os.Exit(0)
@@ -143,6 +143,41 @@ func login() {
 	pause()
 }
 
+// sesion lupa password
+func forgotPass() {
+	var email string
+	var pass string
+	var cPass string
+
+	fmt.Println("=== Forgot Password ===")
+
+	fmt.Print("Email : ")
+	fmt.Scan(&email)
+
+	for i := 0; i < len(users); i++ {
+		if users[i].email == email {
+			fmt.Print("Password Baru : ")
+			fmt.Scan(&pass)
+
+			fmt.Print("Comfirm Password : ")
+			fmt.Scan(&cPass)
+
+			if pass != cPass {
+				fmt.Println("Password tidak sama")
+				pause()
+				forgotPass()
+				return
+			}
+
+			users[i].pass = hashPass(pass)
+
+			fmt.Println("Password berhasil di ubah . . .")
+			pause()
+			login()
+			return
+		}
+	}
+}
 
 func main() {
 	menu()
