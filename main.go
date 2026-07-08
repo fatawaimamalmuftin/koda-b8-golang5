@@ -104,7 +104,6 @@ func register() {
 	fmt.Println()
 	fmt.Println("Register Berhasil . . .")
 	pause()
-	return
 }
 
 // sesion login
