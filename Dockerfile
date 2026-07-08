@@ -5,6 +5,8 @@ WORKDIR /app
 
 COPY . .
 
+RUN go mod tidy
+
 RUN go build -o auth
 
 # stage 2
