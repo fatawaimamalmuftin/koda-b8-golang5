@@ -45,7 +45,7 @@ func menu() {
 		if pilih == 1 {
 			register()
 		} else if pilih == 2 {
-			//login()
+			login()
 		} else if pilih == 3 {
 			//forgotPass()
 		} else if pilih == 4 {
@@ -106,6 +106,40 @@ func register() {
 	pause()
 	return
 }
+
+// sesion login
+func login() {
+	// variabel sementara untuk menampung input user
+	var email string
+	var pass string
+
+	fmt.Println("=== Login ===")
+
+	fmt.Print("Email : ")
+	fmt.Scan(&email)
+
+	fmt.Print("Password : ")
+	fmt.Scan(&pass)
+
+	pass = hashPass(pass)
+
+	// kalo hasil input user ada di variabel user global sementara di alihkan ke menu karna belum ada dashboardnyas
+	for i := 0; i < len(users); i++ {
+		if users[i].email == email && users[i].pass == pass {
+			fmt.Println("Login Berhasil")
+			pause()
+
+			menu()
+
+			//dashboard()
+
+			return
+		}
+	}
+	fmt.Println("Email atau Password salah . . .")
+	pause()
+}
+
 func main() {
 	menu()
 }
