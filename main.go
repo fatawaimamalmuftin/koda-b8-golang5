@@ -1,41 +1,111 @@
 package main
 
 import (
+	"crypto/md5"
+	"encoding/hex"
 	"fmt"
 	"os"
 )
 
-type user struct {
+// struct user
+type User struct {
 	fName string
 	lName string
 	email string
 	pass  string
 }
 
-var users []user
+// ini variabel global untuk menampung seluruh user yg terdaftar
+var users []User
 
-func main() {
-	var pilih int
+// func encrip pass
+func hashPass(pass string) string {
+	hash := md5.Sum([]byte(pass))
+	return hex.EncodeToString(hash[:])
+}
+
+func pause() {
+	fmt.Println()
+	fmt.Println("Tekan ENTER untuk kembali . . .")
+	fmt.Scanln()
+}
+
+// menu utama
+func menu() {
 	for {
-		fmt.Println("Auth System")
+		var pilih int
+		fmt.Println("=== Auth System ===")
 		fmt.Println("1. Registrasi")
 		fmt.Println("2. Login")
 		fmt.Println("3. Forgot Password")
 		fmt.Println("4. Exit")
-		fmt.Print("pilih : ")
+		fmt.Print("Pilih : ")
 		fmt.Scan(&pilih)
 
 		if pilih == 1 {
-			//regis()
+			register()
 		} else if pilih == 2 {
 			//login()
 		} else if pilih == 3 {
-			//fPass()
+			//forgotPass()
 		} else if pilih == 4 {
 			fmt.Println("Terima kasih . . .")
 			os.Exit(0)
 		} else {
-			fmt.Println()
+			fmt.Println("Menu tidak tersedia Boszz . . .")
 		}
 	}
+}
+
+// sesion regis
+func register() {
+	// varaiabel user dengan struck user sementara di sesion ini
+	var usr User
+
+	// ini variabel sementara untuk konfirmasi pass
+	var cPass string
+
+	fmt.Println("=== Registrasi ===")
+	fmt.Print("First name : ")
+	fmt.Scan(&usr.fName)
+
+	fmt.Print("Last name : ")
+	fmt.Scan(&usr.lName)
+
+	fmt.Print("Email : ")
+	fmt.Scan(&usr.email)
+
+	//ngeloop ini variabel user global untuk ngecek apakah email sudah di terdaftar apa belum
+	for i := 0; i < len(users); i++ {
+		// kalo variabel user global dan variabel user sementara sama, lempar pesan dan kembalikan ke sesion regis awal
+		if users[i].email == usr.email {
+			fmt.Println("Email sudah terdaftar")
+			register()
+			return
+		}
+	}
+
+	fmt.Print("Password : ")
+	fmt.Scan(&usr.pass)
+
+	fmt.Print("Password : ")
+	fmt.Scan(&cPass)
+
+	if usr.pass != cPass {
+		fmt.Println("Password tidak sama")
+		register()
+		return
+	}
+
+	usr.pass = hashPass(usr.pass)
+
+	users = append(users, usr)
+
+	fmt.Println()
+	fmt.Println("Register Berhasil . . .")
+	pause()
+	return
+}
+func main() {
+	menu()
 }
