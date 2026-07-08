@@ -189,7 +189,7 @@ func dashboard() {
 
 		switch pilih {
 		case 1:
-			//showUser()
+			showUser()
 		case 2:
 			fmt.Println("LogOut berhasil . . .")
 			pause()
@@ -204,6 +204,21 @@ func dashboard() {
 		}
 	}
 
+}
+
+// sesion nampilih seluruh user yg terdaftar
+func showUser() {
+	fmt.Println("=== DAFTAR USERS ===")
+
+	for i := 0; i < len(users); i++ {
+		fmt.Println("User ", i+1)
+		fmt.Println("Nama		: ", users[i].fName, users[i].lName)
+		fmt.Println("Email		: ", users[i].email)
+		fmt.Println("Password	: ", users[i].pass)
+		fmt.Println("-------------------------------------------------")
+	}
+	pause()
+	dashboard()
 }
 
 func main() {
