@@ -126,16 +126,12 @@ func login() {
 
 	pass = hashPass(pass)
 
-	// kalo hasil input user ada di variabel user global sementara di alihkan ke menu karna belum ada dashboardnyas
+	// kalo hasil input user ada di variabel user global sementara di alihkan ke dashboard
 	for i := 0; i < len(users); i++ {
 		if users[i].email == email && users[i].pass == pass {
 			fmt.Println("Login Berhasil")
 			pause()
-
-			menu()
-
-			//dashboard()
-
+			dashboard()
 			return
 		}
 	}
@@ -177,6 +173,37 @@ func forgotPass() {
 			return
 		}
 	}
+}
+
+// sesion dashboard
+func dashboard() {
+	for {
+		var pilih int
+
+		fmt.Println("=== DASHBOARD ===")
+		fmt.Println("1. Lihat User")
+		fmt.Println("2. Logout")
+		fmt.Println("3. Exit")
+		fmt.Print("Pilih : ")
+		fmt.Scan(&pilih)
+
+		switch pilih {
+		case 1:
+			//showUser()
+		case 2:
+			fmt.Println("LogOut berhasil . . .")
+			pause()
+			menu()
+		case 3:
+			fmt.Println("Terima Kasih . . .")
+			os.Exit(0)
+		default:
+			fmt.Println("Pilihan tidak tersedia . . .")
+			pause()
+			dashboard()
+		}
+	}
+
 }
 
 func main() {
