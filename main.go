@@ -43,16 +43,17 @@ func menu() {
 		fmt.Print("Pilih : ")
 		fmt.Scan(&pilih)
 
-		if pilih == 1 {
+		switch pilih {
+		case 1:
 			register()
-		} else if pilih == 2 {
+		case 2:
 			login()
-		} else if pilih == 3 {
-			//forgotPass()
-		} else if pilih == 4 {
+		case 3:
+			// forgotPass()
+		case 4:
 			fmt.Println("Terima kasih . . .")
 			os.Exit(0)
-		} else {
+		default:
 			fmt.Println("Menu tidak tersedia Boszz . . .")
 		}
 	}
@@ -89,7 +90,7 @@ func register() {
 	fmt.Print("Password : ")
 	fmt.Scan(&usr.pass)
 
-	fmt.Print("Password : ")
+	fmt.Print("Comfirm Password : ")
 	fmt.Scan(&cPass)
 
 	if usr.pass != cPass {
@@ -141,6 +142,7 @@ func login() {
 	fmt.Println("Email atau Password salah . . .")
 	pause()
 }
+
 
 func main() {
 	menu()
